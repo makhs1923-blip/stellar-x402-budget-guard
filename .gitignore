@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment variables and local secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.secret
+.testnet-wallets.json
+
+# Local runtime state and logs
+.spend-ledger.json
+.audit-log.json
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

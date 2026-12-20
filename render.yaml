@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: stellar-x402-budget-guard
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/dashboard-server.js
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: STELLAR_NETWORK
+        value: stellar:testnet
+      - key: HORIZON_URL
+        value: https://horizon-testnet.stellar.org
+      - key: FRIENDBOT_URL
+        value: https://friendbot.stellar.org

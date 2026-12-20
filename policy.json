@@ -1,0 +1,8 @@
+{
+  "network": "stellar:testnet",
+  "asset": "XLM",
+  "maxPerRequest": 2.0,
+  "dailyLimit": 2.0,
+  "paused": false,
+  "allowedRecipients": []
+}

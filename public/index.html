@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stellar x402 Budget Guard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Stellar x402 Budget Guard</h1>
+        <p class="subtitle">Pre-sign spending firewall for autonomous x402 payments on Stellar Testnet</p>
+      </div>
+      <div class="topbar-controls">
+        <span id="network-label" class="status-tag">stellar:testnet</span>
+        <button id="theme-toggle" type="button" class="btn btn-secondary">Dark mode</button>
+        <button id="kill-switch" type="button" class="btn btn-danger" aria-pressed="false">
+          Pause spending
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="alert alert-error" role="alert" hidden>
+      <span id="error-text"></span>
+      <button id="retry-btn" type="button" class="btn btn-secondary btn-small">Retry</button>
+    </div>
+
+    <div id="loading-banner" class="alert alert-info" role="status" aria-live="polite" hidden>
+      <span id="loading-text">Loading Stellar Testnet wallet and policy state...</span>
+    </div>
+
+    <section class="summary-strip" aria-label="Wallet and daily budget">
+      <div class="summary-block">
+        <div class="budget-header">
+          <span class="label">Agent Testnet Wallet</span>
+          <button id="copy-address" type="button" class="btn-link">Copy address</button>
+        </div>
+        <code id="agent-address" class="mono-value">Loading...</code>
+        <div class="inline-meta">
+          <span>Balance: <strong id="agent-balance" class="mono-value">...</strong></span>
+          <button id="refresh-balance" type="button" class="btn-link">Refresh balance</button>
+        </div>
+      </div>
+
+      <div class="summary-block">
+        <div class="budget-header">
+          <span class="label">Daily Budget Utilization</span>
+          <span id="budget-numbers" class="mono-value">0 / 2 XLM</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-progress-bar">
+          <div id="budget-fill" class="progress-fill"></div>
+        </div>
+        <div class="inline-meta">
+          <span id="guard-status-text">Firewall active</span>
+          <button id="reset-spend" type="button" class="btn-link">Reset today's spend</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="panel" aria-labelledby="scenarios-heading">
+        <h2 id="scenarios-heading">Live x402 Testnet Scenarios</h2>
+        <p class="panel-desc">
+          Each action calls a local HTTP 402 endpoint. The guard checks policy rules before signing; approved requests settle live on Stellar Testnet.
+        </p>
+
+        <div id="scenario-list" class="scenario-list"></div>
+
+        <hr class="divider">
+
+        <h2 id="policy-heading">Spending Policy Controls</h2>
+        <form id="policy-form" class="policy-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="max-per-request">Max per request (XLM)</label>
+              <input id="max-per-request" name="maxPerRequest" type="number" step="0.1" min="0.01" required>
+            </div>
+            <div class="field">
+              <label for="daily-limit">Daily limit (XLM)</label>
+              <input id="daily-limit" name="dailyLimit" type="number" step="0.1" min="0.01" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="allowed-recipients">Allowed recipients (one Stellar G-address per line)</label>
+            <textarea id="allowed-recipients" name="allowedRecipients" rows="3" placeholder="G..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button id="save-policy-btn" type="submit" class="btn btn-primary">Save policy rules</button>
+            <span id="policy-feedback" class="feedback-text" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="audit-heading">
+        <div class="panel-header-row">
+          <h2 id="audit-heading">Audit &amp; Settlement Ledger</h2>
+          <div class="header-actions">
+            <span id="event-count" class="muted-meta">0 events</span>
+            <button id="export-csv" type="button" class="btn btn-secondary btn-small" disabled>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div id="empty-ledger" class="empty-state">
+          <h3>No payment attempts recorded yet</h3>
+          <p>Run one of the x402 Testnet scenarios on the left to inspect pre-sign blocks and live Stellar Testnet settlements.</p>
+        </div>
+
+        <div id="ledger-table-wrap" class="table-wrap" hidden>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Status</th>
+                <th scope="col">Endpoint</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Decision / Proof</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Stellar Hacks: Full Orbit (2026)</span>
+      <span>Live Stellar Testnet verification via Horizon API</span>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

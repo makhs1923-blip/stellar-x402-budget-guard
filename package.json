@@ -1,0 +1,30 @@
+{
+  "name": "stellar-x402-budget-guard",
+  "version": "1.0.0",
+  "description": "Pre-sign spending-limit firewall, x402 v2 payment proxy, and live operator dashboard for AI agents on Stellar Testnet.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "dashboard": "node src/dashboard-server.js",
+    "mcp": "node src/mcp-server.js",
+    "agent-example": "node examples/ai-agent-tool.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "stellar",
+    "x402",
+    "ai-agents",
+    "spending-limit",
+    "budget-guard",
+    "testnet"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
