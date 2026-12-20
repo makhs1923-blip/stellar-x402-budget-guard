@@ -21,7 +21,7 @@ AI agents can autonomously pay for data and APIs using `x402`, but exposing an u
 
 ## How Judges Can Run It (1 Command)
 ```bash
-git clone <YOUR_PUBLIC_GITHUB_REPO_URL>
+git clone https://github.com/makhs1923-blip/stellar-x402-budget-guard.git
 cd stellar-x402-budget-guard
 npm install
 npm run demo
