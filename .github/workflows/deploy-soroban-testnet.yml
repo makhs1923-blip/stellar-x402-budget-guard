@@ -1,0 +1,60 @@
+name: Deploy Soroban Policy Contract to Testnet
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust and wasm32v1-none target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none,wasm32-unknown-unknown
+
+      - name: Install Stellar CLI
+        run: |
+          cargo install --locked stellar-cli --features opt
+
+      - name: Build Soroban Budget Policy WASM
+        working-directory: contracts/budget-policy
+        run: |
+          stellar contract build
+
+      - name: Generate and fund Testnet deployer account
+        run: |
+          stellar keys generate --global deployer --network testnet --fund
+          stellar keys address deployer
+
+      - name: Deploy BudgetPolicyContract to Stellar Testnet
+        working-directory: contracts/budget-policy
+        run: |
+          WASM_PATH=$(find target -name "stellar_x402_budget_policy.wasm" | head -n 1)
+          echo "Deploying WASM: $WASM_PATH"
+          CONTRACT_ID=$(stellar contract deploy \
+            --wasm "$WASM_PATH" \
+            --source deployer \
+            --network testnet)
+          echo "========================================================"
+          echo "VERIFIED SOROBAN TESTNET CONTRACT ID: $CONTRACT_ID"
+          echo "EXPLORER: https://stellar.expert/explorer/testnet/contract/$CONTRACT_ID"
+          echo "========================================================"
+          OWNER=$(stellar keys address deployer)
+          stellar contract invoke \
+            --id "$CONTRACT_ID" \
+            --source deployer \
+            --network testnet \
+            -- init \
+            --owner "$OWNER" \
+            --max_per_request 20000000 \
+            --daily_limit 20000000 \
+            --period_ledgers 17280 \
+            --allowed_recipients "[\"$OWNER\"]"
+          stellar contract invoke \
+            --id "$CONTRACT_ID" \
+            --source deployer \
+            --network testnet \
+            -- get_config

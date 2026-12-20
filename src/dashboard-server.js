@@ -224,6 +224,10 @@ async function startDashboard() {
     }
 
     try {
+      if (req.method === "GET" && pathname === "/health") {
+        return sendJson(res, 200, { ok: true, network: config.network });
+      }
+
       if (req.method === "GET" && pathname === "/api/state") {
         return sendJson(res, 200, await buildStatePayload());
       }
