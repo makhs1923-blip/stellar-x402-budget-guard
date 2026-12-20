@@ -37,7 +37,9 @@ Additional commands:
 - `npm run dashboard` — interactive operator UI at `http://127.0.0.1:4021`.
 - `npm run mcp` — stdio MCP server for AI agents.
 
-## Verified Stellar Testnet Transactions
+## Verified Stellar Testnet Proof (On-Chain Contract & Transactions)
+- **Deployed Soroban Policy Contract ID:** `CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP`
+  - https://stellar.expert/explorer/testnet/contract/CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP
 - **On-Chain Policy Anchor (`Operation.manageData`):** `d081f2752b21c8f83741bef2bc17ceabcce878b36bb9ceb647a3e2e69ebab602`
   - https://stellar.expert/explorer/testnet/tx/d081f2752b21c8f83741bef2bc17ceabcce878b36bb9ceb647a3e2e69ebab602
 - **x402 Payment Settlement (`0.5 XLM`, Ledger `6344698`):** `3234c2fa7c30cc9c3ca089db3eefc11cc8f8c847f64d16529ef6d8777be38241`

@@ -22,6 +22,8 @@ Recorded from an end-to-end execution of `npm run demo` on **December 20, 2026**
 | Field | Verified Value |
 | --- | --- |
 | Network | `stellar:testnet` (`https://horizon-testnet.stellar.org` + `https://soroban-testnet.stellar.org`) |
+| Deployed Soroban Policy Contract ID | `CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP` |
+| Soroban Contract Explorer | https://stellar.expert/explorer/testnet/contract/CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP |
 | Native XLM SAC Contract ID | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
 | On-Chain Policy Anchor Tx (`ManageData`) | `d081f2752b21c8f83741bef2bc17ceabcce878b36bb9ceb647a3e2e69ebab602` |
 | Policy Anchor Explorer | https://stellar.expert/explorer/testnet/tx/d081f2752b21c8f83741bef2bc17ceabcce878b36bb9ceb647a3e2e69ebab602 |
@@ -131,9 +133,10 @@ To keep judging transparent and honest:
 | Testnet wallet funding | **Live on Stellar Testnet** | Auto-funded via `https://friendbot.stellar.org` using `@stellar/stellar-sdk` `17.5.0`. |
 | Payment signing & settlement | **Live on Stellar Testnet** | Real signed native XLM `Operation.payment` transactions submitted to `https://horizon-testnet.stellar.org` with `Memo.text(invoiceId)`. |
 | Payment verification | **Live on Stellar Testnet** | The x402 server verifies `tx.successful`, `tx.memo`, recipient, and stroop-exact amount directly against Horizon Testnet and rejects replayed `txHash` values. |
+| Soroban policy contract | **Live on Stellar Testnet** | `contracts/budget-policy/src/lib.rs` compiled to WASM, deployed and initialized on Stellar Testnet at `CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP` (`contracts/budget-policy/deployed-testnet.json`). |
 | On-chain policy anchor & Soroban RPC | **Live on Stellar Testnet** | `Operation.manageData` anchors the SHA-256 policy digest and cap summary onto the agent's Testnet account; `rpc.Server` verifies live Soroban RPC health and the official Native XLM SAC contract ID. |
 | Paid x402 API server | **Locally mocked** | `src/mock-x402-server.js` runs on localhost and implements x402 v2 headers (`PAYMENT-REQUIRED`, `PAYMENT-SIGNATURE`, `PAYMENT-RESPONSE`) with CAIP-2 network `stellar:testnet`. |
-| Spending policy & ledger | **Local enforcement + Rust Soroban source** | `policy.json` and `.spend-ledger.json` enforce limits locally before signing; `contracts/budget-policy/src/lib.rs` provides the Soroban on-chain policy contract ready for compilation/deployment where Rust + Stellar CLI are installed. |
+| Runtime proxy guard & spend ledger | **Local pre-sign firewall** | `policy.json` and `.spend-ledger.json` enforce race-safe limits locally before signing (mirroring the deployed Soroban policy contract rules). |
 
 ### Production Upgrade Path
 - **On-chain spending policies:** Replace local pre-sign checks with a Soroban Smart Account spending-limit policy contract via `smart-account-kit` so limits are enforced at the protocol layer even if the host process is compromised.
