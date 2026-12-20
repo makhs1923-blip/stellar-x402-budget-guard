@@ -1,0 +1,10 @@
+{
+  "network": "stellar:testnet",
+  "contractId": "CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP",
+  "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CC5XJJGVF7KGJWI2IWXR754Q7FOQHJ6N6RTVYLC52BFEVAYRIJNP2FYP",
+  "owner": "GCQIUWBO2D3UKZ4P52XN3CA3JLUV2XQQQ6SS57BH3VDFJDUIFO6RMH62",
+  "maxPerRequestStroops": 20000000,
+  "dailyLimitStroops": 20000000,
+  "periodLedgers": 17280,
+  "deployedAt": "2026-12-20T06:52:11Z"
+}
