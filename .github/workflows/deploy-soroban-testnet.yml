@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "contracts/**"
+      - "contracts/budget-policy/src/**"
+      - "contracts/budget-policy/Cargo.toml"
       - ".github/workflows/deploy-soroban-testnet.yml"
+
+permissions:
+  contents: write
 
 jobs:
   deploy:
@@ -36,26 +40,28 @@ jobs:
 
       - name: Generate and fund Testnet deployer account
         run: |
-          stellar keys generate --global deployer --network testnet --fund
-          stellar keys address deployer
+          stellar keys generate deployer --network testnet
+          OWNER=$(stellar keys address deployer)
+          echo "Deployer address: $OWNER"
+          curl -fsS "https://friendbot.stellar.org?addr=$OWNER" > /dev/null
+          echo "Funded via Friendbot."
 
-      - name: Deploy BudgetPolicyContract to Stellar Testnet
+      - name: Deploy and initialize BudgetPolicyContract on Stellar Testnet
         working-directory: contracts/budget-policy
         run: |
           WASM_PATH=$(find target -name "stellar_x402_budget_policy.wasm" | head -n 1)
           echo "Deploying WASM: $WASM_PATH"
           CONTRACT_ID=$(stellar contract deploy \
             --wasm "$WASM_PATH" \
-            --source deployer \
+            --source-account deployer \
             --network testnet)
-          echo "========================================================"
+          OWNER=$(stellar keys address deployer)
           echo "VERIFIED SOROBAN TESTNET CONTRACT ID: $CONTRACT_ID"
           echo "EXPLORER: https://stellar.expert/explorer/testnet/contract/$CONTRACT_ID"
-          echo "========================================================"
-          OWNER=$(stellar keys address deployer)
+
           stellar contract invoke \
             --id "$CONTRACT_ID" \
-            --source deployer \
+            --source-account deployer \
             --network testnet \
             -- init \
             --owner "$OWNER" \
@@ -63,8 +69,30 @@ jobs:
             --daily_limit 20000000 \
             --period_ledgers 17280 \
             --allowed_recipients "[\"$OWNER\"]"
+
           stellar contract invoke \
             --id "$CONTRACT_ID" \
-            --source deployer \
+            --source-account deployer \
             --network testnet \
             -- get_config
+
+          cat <<EOF > deployed-testnet.json
+          {
+            "network": "stellar:testnet",
+            "contractId": "$CONTRACT_ID",
+            "explorerUrl": "https://stellar.expert/explorer/testnet/contract/$CONTRACT_ID",
+            "owner": "$OWNER",
+            "maxPerRequestStroops": 20000000,
+            "dailyLimitStroops": 20000000,
+            "periodLedgers": 17280,
+            "deployedAt": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          }
+          EOF
+
+      - name: Commit verified Testnet Contract ID
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contracts/budget-policy/deployed-testnet.json
+          git commit -m "chore: record verified Soroban Testnet Contract ID [skip ci]"
+          git push
