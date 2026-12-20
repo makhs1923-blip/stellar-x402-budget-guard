@@ -15,9 +15,16 @@ jobs:
         with:
           targets: wasm32v1-none,wasm32-unknown-unknown
 
-      - name: Install Stellar CLI
+      - name: Install prebuilt Stellar CLI (Linux x86_64)
         run: |
-          cargo install --locked stellar-cli --features opt
+          ASSET_URL=$(curl -fsSL https://api.github.com/repos/stellar/stellar-cli/releases/latest \
+            | grep -oE 'https://github\.com/stellar/stellar-cli/releases/download/[^"]+x86_64-unknown-linux-gnu\.tar\.gz' \
+            | head -n 1)
+          echo "Downloading: $ASSET_URL"
+          curl -fsSL "$ASSET_URL" -o /tmp/stellar.tar.gz
+          tar -xzf /tmp/stellar.tar.gz -C /tmp
+          sudo mv /tmp/stellar /usr/local/bin/stellar
+          stellar --version
 
       - name: Build Soroban Budget Policy WASM
         working-directory: contracts/budget-policy
