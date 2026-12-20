@@ -2,6 +2,10 @@ name: Deploy Soroban Policy Contract to Testnet
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "contracts/**"
+      - ".github/workflows/deploy-soroban-testnet.yml"
 
 jobs:
   deploy:
@@ -17,13 +21,12 @@ jobs:
 
       - name: Install prebuilt Stellar CLI (Linux x86_64)
         run: |
-          ASSET_URL=$(curl -fsSL https://api.github.com/repos/stellar/stellar-cli/releases/latest \
-            | grep -oE 'https://github\.com/stellar/stellar-cli/releases/download/[^"]+x86_64-unknown-linux-gnu\.tar\.gz' \
-            | head -n 1)
-          echo "Downloading: $ASSET_URL"
-          curl -fsSL "$ASSET_URL" -o /tmp/stellar.tar.gz
-          tar -xzf /tmp/stellar.tar.gz -C /tmp
-          sudo mv /tmp/stellar /usr/local/bin/stellar
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.1.0/stellar-cli-30.1.0-x86_64-unknown-linux-gnu.tar.gz" -o /tmp/stellar.tar.gz
+          mkdir -p /tmp/stellar-dist
+          tar -xzf /tmp/stellar.tar.gz -C /tmp/stellar-dist
+          STELLAR_BIN=$(find /tmp/stellar-dist -name stellar -type f | head -n 1)
+          chmod +x "$STELLAR_BIN"
+          sudo mv "$STELLAR_BIN" /usr/local/bin/stellar
           stellar --version
 
       - name: Build Soroban Budget Policy WASM
