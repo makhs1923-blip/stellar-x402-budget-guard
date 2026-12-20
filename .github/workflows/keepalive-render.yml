@@ -1,0 +1,15 @@
+name: Keep Render Demo Awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render /health endpoint
+        run: |
+          curl -fsS --max-time 45 https://stellar-x402-budget-guard.onrender.com/health
+          echo ""
