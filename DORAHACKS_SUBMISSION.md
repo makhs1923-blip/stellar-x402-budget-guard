@@ -3,6 +3,10 @@
 ## Project Name
 **Stellar x402 Budget Guard**
 
+## Live Links
+- **Live Demo Dashboard:** https://stellar-x402-budget-guard.onrender.com
+- **Public GitHub Repo:** https://github.com/makhs1923-blip/stellar-x402-budget-guard
+
 ## One-Line Tagline
 Pre-sign spending-limit firewall, MCP server, and live operator dashboard for AI agents paying x402 APIs on Stellar Testnet.
 

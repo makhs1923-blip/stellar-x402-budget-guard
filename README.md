@@ -2,6 +2,9 @@
 
 Pre-sign spending-limit firewall, x402 v2 payment proxy, and live operator dashboard for AI agents paying APIs on **Stellar Testnet**.
 
+**Live Demo Dashboard:** https://stellar-x402-budget-guard.onrender.com  
+**Public Repository:** https://github.com/makhs1923-blip/stellar-x402-budget-guard
+
 Built for **Stellar Hacks: Full Orbit (The 2026 Year in Review Hackathon)**, combining two 2026 Stellar tracks: **x402 agent payments** and **spending-limit guardrails / delegated control**.
 
 ## What It Does and Who It Is For
